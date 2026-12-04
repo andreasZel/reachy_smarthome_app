@@ -3,7 +3,7 @@
 The spec is in `HANDOFF.md`, including the robot ↔ phone protocol. This file tracks progress across sessions.
 
 ## Next task
-**#2 App scaffold and configuration**, on branch `feat/2-app-scaffold`
+**#3 Antenna touch detection**, on branch `feat/3-antenna-touch` (needs the robot)
 
 ## Session workflow
 1. Read this file, then the issue: `node scripts/github.mjs issue view <n>`
@@ -19,7 +19,7 @@ One-time setup per clone: `git config core.hooksPath .githooks`. Put `G_TOKEN` i
 | # | Task | Branch | Status |
 |---|---|---|---|
 | 1 | Project bootstrap: GitHub script, hooks, plan | `feat/1-bootstrap` | done |
-| 2 | App scaffold and configuration | `feat/2-app-scaffold` | todo |
+| 2 | App scaffold and configuration | `feat/2-app-scaffold` | done |
 | 3 | Antenna touch detection (raised and lowered poses) | `feat/3-antenna-touch` | todo |
 | 4 | Audio capture, PCM conversion and silence detection | `feat/4-audio-capture` | todo |
 | 5 | WebSocket client and mock phone server | `feat/5-websocket-client` | todo |
@@ -53,11 +53,12 @@ tools/mock_phone.py   mock phone WebSocket server for the PC
 - [x] `plan.md`; `CLAUDE.md` points here; Python entries added to `.gitignore`
 
 ### 2. App scaffold and configuration
-- [ ] `reachy-mini-app-assistant create` (check the current docs first)
-- [ ] Add `websockets`, `numpy` and dev `pytest` to `pyproject.toml`
-- [ ] `config.py` with env overrides, plus logging
-- [ ] `run()` idles until `stop_event`; `reachy-mini-app-assistant check` passes
-- [ ] `tests/` with a FakeRobot
+- [x] `reachy-mini-app-assistant create` (SDK 1.15.1); settings web UI removed (`custom_app_url = None`)
+- [x] Add `websockets`, `numpy` and dev `pytest` to `pyproject.toml`
+- [x] `config.py` with `REACHY_*` env overrides, plus logging
+- [x] `run()` idles until `stop_event`; `reachy-mini-app-assistant check` passes
+- [ ] Start on the robot or in simulation and stop cleanly (not run: no robot or simulator on the PC; do it in #3)
+- [x] `tests/` with a FakeRobot
 
 ### 3. Antenna touch detection
 - [ ] Find the SDK call that reads the present antenna positions
@@ -111,8 +112,11 @@ tools/mock_phone.py   mock phone WebSocket server for the PC
 - 2026-12-05: Use `plan.md` instead of `Tasks.md` as the progress file.
 - 2026-12-05: GitHub access goes through `scripts/github.mjs` (Node 22 `fetch`, `G_TOKEN` from `.env`), because `gh` is not installed.
 - 2026-12-05: Concurrency: `run()` starts `asyncio.run()`, blocking SDK calls go through `asyncio.to_thread`, and the loop polls `stop_event`.
-- 2026-12-05: The SDK docs list no antenna read API, so #3 must find one in the SDK source or the daemon API (`http://reachy-mini.local:8000/docs`).
-- 2026-12-05: The `get_frame()` channel order (BGR or RGB) is not documented; #7 must check it.
+- 2026-12-05: SDK 1.15.1 has `reachy_mini.get_present_antenna_joint_positions()`, which returns `[right, left]` in rad. #3 uses it.
+- 2026-12-05: In SDK 1.15.1, `media.get_frame()` returns BGR, and `media.get_frame_jpeg()` returns JPEG bytes directly. #7 should try `get_frame_jpeg()` first.
+- 2026-12-05: Config is set with `REACHY_<FIELD>` env vars (see `reachy_smarthome/config.py`).
+- 2026-12-05: On Windows, run `reachy-mini-app-assistant check` with `PYTHONUTF8=1`. Otherwise it crashes reading README.md with the system codepage (an SDK bug).
+- 2026-12-05: Local dev: `python -m venv .venv`, then `.venv/Scripts/pip install -e .[dev]`, then `.venv/Scripts/python -m pytest`.
 
 ## Tuned values
 _(filled in by #3, #4 and #10)_

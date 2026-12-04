@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "reachy_smarthome"
+version = "0.1.0"
+description = "Reachy Mini sensing app for the smart home phone assistant"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "reachy-mini",
+    "websockets>=13",
+    "numpy",
+]
+keywords = ["reachy-mini-app"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.entry-points."reachy_mini_apps"]
+reachy_smarthome = "reachy_smarthome.main:ReachySmarthome"
+
+[tool.setuptools]
+package-dir = { "" = "." }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["reachy_smarthome*"]
+
+[tool.setuptools.package-data]
+reachy_smarthome = ["**/*"] # Also include all non-.py files
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
