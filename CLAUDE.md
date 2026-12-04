@@ -1,8 +1,8 @@
 # Session Workflow
 
-1. Read `Tasks.md` first, it holds the progress, decisions and the next task
+1. Read `plan.md` first, it holds the progress, decisions and the next task
 2. Work on one task at a time on a `feat/<issue>-<slug>` or `fix/<issue>-<slug>` branch
-3. Update the task's status and checklist in `Tasks.md` when starting and finishing
+3. Update the task's status and checklist in `plan.md` when starting and finishing
 4. The `prepare-commit-msg` hook adds `[<issue>]` to commit messages, don't type it
 5. Never commit `.env`, stage files by path
 6. Issues and pull requests are managed with `node scripts/github.mjs`, `gh` is not installed
